@@ -1,0 +1,23 @@
+{
+  "entryFile": "src/server.ts",
+  "noImplicitAdditionalProperties": "throw-on-extras",
+  "controllerPathGlobs": ["src/controllers/**/*Controller.ts"],
+  "spec": {
+    "outputDirectory": "./src/generated",
+    "specVersion": 3,
+    "basePath": "/api",
+    "name": "Enso Ledger API",
+    "description": "REST API for Enso Ledger expense sharing app",
+    "version": "1.0.0",
+    "tags": [
+      { "name": "Groups", "description": "Group management endpoints" },
+      { "name": "Expenses", "description": "Expense management endpoints" },
+      { "name": "Settlements", "description": "Settlement endpoints" },
+      { "name": "Balances", "description": "Balance calculation endpoints" }
+    ]
+  },
+  "routes": {
+    "routesDir": "./src/generated",
+    "routesFileName": "routes.ts"
+  }
+}

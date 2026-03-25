@@ -1,0 +1,762 @@
+{
+	"components": {
+		"examples": {},
+		"headers": {},
+		"parameters": {},
+		"requestBodies": {},
+		"responses": {},
+		"schemas": {
+			"Balance": {
+				"properties": {
+					"userId": {
+						"type": "string"
+					},
+					"amount": {
+						"type": "number",
+						"format": "double"
+					}
+				},
+				"required": [
+					"userId",
+					"amount"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"ExpenseResponse": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"groupId": {
+						"type": "string"
+					},
+					"paidBy": {
+						"type": "string"
+					},
+					"amount": {
+						"type": "string"
+					},
+					"currency": {
+						"type": "string"
+					},
+					"description": {
+						"type": "string"
+					},
+					"category": {
+						"type": "string",
+						"nullable": true
+					},
+					"date": {
+						"type": "string"
+					},
+					"splitType": {
+						"type": "string",
+						"enum": [
+							"equal",
+							"exact",
+							"percentage",
+							"shares"
+						]
+					},
+					"receiptUrl": {
+						"type": "string",
+						"nullable": true
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"splits": {
+						"items": {
+							"properties": {
+								"amountOwed": {
+									"type": "string"
+								},
+								"userId": {
+									"type": "string"
+								},
+								"expenseId": {
+									"type": "string"
+								},
+								"id": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"amountOwed",
+								"userId",
+								"expenseId",
+								"id"
+							],
+							"type": "object"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"id",
+					"groupId",
+					"paidBy",
+					"amount",
+					"currency",
+					"description",
+					"category",
+					"date",
+					"splitType",
+					"receiptUrl",
+					"createdAt",
+					"splits"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"CreateExpenseRequest": {
+				"properties": {
+					"groupId": {
+						"type": "string"
+					},
+					"description": {
+						"type": "string"
+					},
+					"amount": {
+						"type": "number",
+						"format": "double"
+					},
+					"currency": {
+						"type": "string"
+					},
+					"category": {
+						"type": "string"
+					},
+					"date": {
+						"type": "string"
+					},
+					"splitType": {
+						"type": "string",
+						"enum": [
+							"equal",
+							"exact",
+							"percentage",
+							"shares"
+						]
+					},
+					"receiptUrl": {
+						"type": "string"
+					},
+					"splits": {
+						"items": {
+							"properties": {
+								"amountOwed": {
+									"type": "number",
+									"format": "double"
+								},
+								"userId": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"amountOwed",
+								"userId"
+							],
+							"type": "object"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"groupId",
+					"description",
+					"amount",
+					"date",
+					"splits"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"GroupResponse": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"description": {
+						"type": "string",
+						"nullable": true
+					},
+					"currency": {
+						"type": "string"
+					},
+					"createdBy": {
+						"type": "string"
+					},
+					"inviteCode": {
+						"type": "string"
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					}
+				},
+				"required": [
+					"id",
+					"name",
+					"description",
+					"currency",
+					"createdBy",
+					"inviteCode",
+					"createdAt"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"CreateGroupRequest": {
+				"properties": {
+					"name": {
+						"type": "string"
+					},
+					"description": {
+						"type": "string"
+					},
+					"currency": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"name"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"JoinGroupRequest": {
+				"properties": {
+					"inviteCode": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"inviteCode"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"SettlementResponse": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"groupId": {
+						"type": "string"
+					},
+					"fromUserId": {
+						"type": "string"
+					},
+					"toUserId": {
+						"type": "string"
+					},
+					"amount": {
+						"type": "string"
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					}
+				},
+				"required": [
+					"id",
+					"groupId",
+					"fromUserId",
+					"toUserId",
+					"amount",
+					"createdAt"
+				],
+				"type": "object",
+				"additionalProperties": false
+			},
+			"CreateSettlementRequest": {
+				"properties": {
+					"groupId": {
+						"type": "string"
+					},
+					"fromUserId": {
+						"type": "string"
+					},
+					"toUserId": {
+						"type": "string"
+					},
+					"amount": {
+						"type": "number",
+						"format": "double"
+					}
+				},
+				"required": [
+					"groupId",
+					"fromUserId",
+					"toUserId",
+					"amount"
+				],
+				"type": "object",
+				"additionalProperties": false
+			}
+		},
+		"securitySchemes": {}
+	},
+	"info": {
+		"title": "Enso Ledger API",
+		"version": "1.0.0",
+		"description": "REST API for Enso Ledger expense sharing app",
+		"contact": {}
+	},
+	"openapi": "3.0.0",
+	"paths": {
+		"/balances": {
+			"get": {
+				"operationId": "GetBalances",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/Balance"
+									},
+									"type": "array"
+								}
+							}
+						}
+					}
+				},
+				"description": "Get balances for all groups or a specific group",
+				"tags": [
+					"Balances"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "groupId",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/expenses": {
+			"get": {
+				"operationId": "GetExpenses",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/ExpenseResponse"
+									},
+									"type": "array"
+								}
+							}
+						}
+					}
+				},
+				"description": "Get all expenses, optionally filtered by group",
+				"tags": [
+					"Expenses"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "groupId",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			},
+			"post": {
+				"operationId": "CreateExpense",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ExpenseResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "Create a new expense",
+				"tags": [
+					"Expenses"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/CreateExpenseRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/expenses/{id}": {
+			"get": {
+				"operationId": "GetExpense",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ExpenseResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "Get a specific expense by ID",
+				"tags": [
+					"Expenses"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			},
+			"delete": {
+				"operationId": "DeleteExpense",
+				"responses": {
+					"204": {
+						"description": "No content"
+					}
+				},
+				"description": "Delete an expense",
+				"tags": [
+					"Expenses"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/groups": {
+			"get": {
+				"operationId": "GetGroups",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/GroupResponse"
+									},
+									"type": "array"
+								}
+							}
+						}
+					}
+				},
+				"description": "Get all groups for the authenticated user",
+				"tags": [
+					"Groups"
+				],
+				"security": [
+					{
+						"bearer": []
+					}
+				],
+				"parameters": []
+			},
+			"post": {
+				"operationId": "CreateGroup",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/GroupResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "Create a new group",
+				"tags": [
+					"Groups"
+				],
+				"security": [
+					{
+						"bearer": []
+					}
+				],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/CreateGroupRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/groups/{id}": {
+			"get": {
+				"operationId": "GetGroup",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/GroupResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "Get a specific group by ID",
+				"tags": [
+					"Groups"
+				],
+				"security": [
+					{
+						"bearer": []
+					}
+				],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		},
+		"/groups/join": {
+			"post": {
+				"operationId": "JoinGroup",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"group": {
+											"$ref": "#/components/schemas/GroupResponse"
+										},
+										"success": {
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"group",
+										"success"
+									],
+									"type": "object"
+								}
+							}
+						}
+					}
+				},
+				"description": "Join a group using an invite code",
+				"tags": [
+					"Groups"
+				],
+				"security": [
+					{
+						"bearer": []
+					}
+				],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/JoinGroupRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/settlements": {
+			"get": {
+				"operationId": "GetSettlements",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"$ref": "#/components/schemas/SettlementResponse"
+									},
+									"type": "array"
+								}
+							}
+						}
+					}
+				},
+				"description": "Get all settlements, optionally filtered by group",
+				"tags": [
+					"Settlements"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "groupId",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			},
+			"post": {
+				"operationId": "CreateSettlement",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/SettlementResponse"
+								}
+							}
+						}
+					}
+				},
+				"description": "Create a new settlement",
+				"tags": [
+					"Settlements"
+				],
+				"security": [],
+				"parameters": [],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/CreateSettlementRequest"
+							}
+						}
+					}
+				}
+			}
+		},
+		"/settlements/suggest": {
+			"get": {
+				"operationId": "SuggestSettlements",
+				"responses": {
+					"200": {
+						"description": "Ok",
+						"content": {
+							"application/json": {
+								"schema": {
+									"items": {
+										"properties": {
+											"amount": {
+												"type": "number",
+												"format": "double"
+											},
+											"toUserId": {
+												"type": "string"
+											},
+											"fromUserId": {
+												"type": "string"
+											}
+										},
+										"required": [
+											"amount",
+											"toUserId",
+											"fromUserId"
+										],
+										"type": "object"
+									},
+									"type": "array"
+								}
+							}
+						}
+					}
+				},
+				"description": "Get suggested optimal settlements for a group",
+				"tags": [
+					"Settlements"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "query",
+						"name": "groupId",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				]
+			}
+		}
+	},
+	"servers": [
+		{
+			"url": "/api"
+		}
+	],
+	"tags": [
+		{
+			"name": "Groups",
+			"description": "Group management endpoints"
+		},
+		{
+			"name": "Expenses",
+			"description": "Expense management endpoints"
+		},
+		{
+			"name": "Settlements",
+			"description": "Settlement endpoints"
+		},
+		{
+			"name": "Balances",
+			"description": "Balance calculation endpoints"
+		}
+	]
+}

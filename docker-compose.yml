@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: enso-ledger-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: enso
+      POSTGRES_PASSWORD: enso_dev_password
+      POSTGRES_DB: enso_ledger
+    ports:
+      - "5433:5432"  # host 5433 to avoid conflict with other Postgres on 5432
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U enso"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:

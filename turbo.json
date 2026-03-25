@@ -1,0 +1,30 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "ui": "tui",
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": [".next/**", "dist/**", ".turbo/**"],
+      "env": ["DATABASE_URL", "NEXTAUTH_SECRET", "NEXTAUTH_URL", "RESEND_API_KEY", "VERCEL_BLOB_STORAGE_TOKEN", "EXCHANGERATE_API_KEY"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "lint": {
+      "dependsOn": ["^lint"]
+    },
+    "format": {
+      "cache": false
+    },
+    "check": {
+      "cache": false
+    },
+    "tsoa:spec": {
+      "cache": false
+    },
+    "tsoa:routes": {
+      "cache": false
+    }
+  }
+}
